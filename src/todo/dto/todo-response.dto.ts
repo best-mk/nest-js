@@ -1,3 +1,4 @@
+// 仅用于 Swagger 文档中“响应体”的展示，不参与校验
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class TodoResponseDto {

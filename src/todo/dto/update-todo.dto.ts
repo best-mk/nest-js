@@ -1,3 +1,4 @@
+// 更新待办时使用的 DTO，所有字段均为可选（局部更新）
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import {
   IsString,
@@ -9,7 +10,7 @@ import {
 
 export class UpdateTodoDto {
   @ApiPropertyOptional({ description: '标题', maxLength: 200 })
-  @IsOptional()
+  @IsOptional() // 更新时可以不传 title，传了才校验
   @IsString()
   @MinLength(1, { message: '标题不能为空' })
   @MaxLength(200, { message: '标题最多 200 个字符' })
